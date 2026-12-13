@@ -3,28 +3,28 @@
 class Portia < Formula
   desc "Local, web-based code review built for AI coding agents"
   homepage "https://portia.sh"
-  version "0.13.0"
+  version "0.14.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://dl.portia.sh/v0.13.0/portia-darwin-arm64"
-      sha256 "5c07cfcc2dd0892cfd5b5fe6cdc5c4a13a81a9b86bf633579a7a40006f6dd936"
+      url "https://dl.portia.sh/v0.14.0/portia-darwin-arm64"
+      sha256 "f9606e3c564659297237da3437fb483cd2475a0c862428a4251c794c3e832d07"
     end
     on_intel do
-      url "https://dl.portia.sh/v0.13.0/portia-darwin-x64"
-      sha256 "3e5bacfefe4c7564586cef64db8490b260efd3eae00052a032ac74b4593ff243"
+      url "https://dl.portia.sh/v0.14.0/portia-darwin-x64"
+      sha256 "6907586ef406a1ab90a6d17355ab022c7191d5825e0dbe88109e453e12602cf3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://dl.portia.sh/v0.13.0/portia-linux-arm64"
-      sha256 "b8175e2c4e6a9cd174aced4c3e76154e69a9c76d82c0cf4268161661bb76f7b4"
+      url "https://dl.portia.sh/v0.14.0/portia-linux-arm64"
+      sha256 "8efb1a95a0759f44e248eac603877a5d37a63a8fa6c6c2ec55806e76aa3f5cea"
     end
     on_intel do
-      url "https://dl.portia.sh/v0.13.0/portia-linux-x64"
-      sha256 "924e96c94cd6f1be618ee8ccf35c3324f581f4ba2cf3e1ec11d816271e657e6a"
+      url "https://dl.portia.sh/v0.14.0/portia-linux-x64"
+      sha256 "6e62bc1c2f1e0396aa8407b7c14ce59707e6f260fb5528409c137e97a7afd5f1"
     end
   end
 
