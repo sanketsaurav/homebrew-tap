@@ -1,7 +1,6 @@
-# Hand-maintained while sanketsaurav/spur is private: Homebrew can't fetch
-# release assets from a private repo, so this builds from source over SSH
-# access to GitHub. Once the repo is public, spur's release workflow publishes
-# a goreleaser cask (Casks/spur.rb) instead — delete this file at that point.
+# Hand-maintained until spur's first release through dl/publish.sh, which
+# replaces this file with one that installs the prebuilt binary. Until then it
+# builds from source over SSH, which needs access to the repository.
 class Spur < Formula
   desc "A full dev stack for every git worktree"
   homepage "https://github.com/sanketsaurav/spur"
