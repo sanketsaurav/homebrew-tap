@@ -1,0 +1,72 @@
+name: Publish
+
+# Publishes a command line tool to dl.sanketsaurav.com and this tap. A
+# project's release workflow builds its archives with GoReleaser, uploads them
+# as an artifact, and calls this. dl/README.md has the setup for a new project.
+
+on:
+  workflow_call:
+    inputs:
+      project:
+        description: Name of the tool, its binary, and its path on dl.sanketsaurav.com
+        required: true
+        type: string
+      description:
+        description: One line for the Homebrew formula
+        required: true
+        type: string
+      homepage:
+        required: true
+        type: string
+      license:
+        default: MIT
+        type: string
+      artifact:
+        description: Artifact with the archives, checksums.txt and its signature
+        default: dist
+        type: string
+    secrets:
+      R2_ACCOUNT_ID:
+        required: true
+      R2_ACCESS_KEY_ID:
+        required: true
+      R2_SECRET_ACCESS_KEY:
+        required: true
+      HOMEBREW_TAP_TOKEN:
+        description: Fine-grained token with contents read and write on this repo
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One release of a project at a time, so an older one can't finish last.
+    concurrency:
+      group: publish-${{ inputs.project }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: sanketsaurav/homebrew-tap
+          ref: main
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: tap
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: dist
+      - run: tap/dl/publish.sh
+        env:
+          PROJECT: ${{ inputs.project }}
+          VERSION: ${{ github.ref_name }}
+          DESCRIPTION: ${{ inputs.description }}
+          HOMEPAGE: ${{ inputs.homepage }}
+          LICENSE: ${{ inputs.license }}
+          DIST: ${{ github.workspace }}/dist
+          BUCKET: ${{ inputs.project }}-releases
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}

@@ -1,0 +1,17 @@
+name = "dl"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# `wrangler deploy` creates the DNS record and certificate for this domain.
+routes = [{ pattern = "dl.sanketsaurav.com", custom_domain = true }]
+workers_dev = false
+
+# One bucket per project. The binding is the project's name in upper case, and
+# is the first part of its URLs: SPUR serves dl.sanketsaurav.com/spur/.
+[[r2_buckets]]
+binding = "SPUR"
+bucket_name = "spur-releases"
+
+[[r2_buckets]]
+binding = "STUNT"
+bucket_name = "stunt-releases"
