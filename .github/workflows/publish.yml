@@ -32,8 +32,8 @@ on:
         required: true
       R2_SECRET_ACCESS_KEY:
         required: true
-      HOMEBREW_TAP_TOKEN:
-        description: Fine-grained token with contents read and write on this repo
+      HOMEBREW_TAP_KEY:
+        description: Private half of a deploy key with write access to this repo
         required: true
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
         with:
           repository: sanketsaurav/homebrew-tap
           ref: main
-          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          ssh-key: ${{ secrets.HOMEBREW_TAP_KEY }}
           path: tap
       - uses: actions/download-artifact@v4
         with:
