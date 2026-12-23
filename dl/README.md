@@ -38,16 +38,26 @@ arm64), the bucket (`<project>-releases`) and the URL. The tool needs a
 2. In the Cloudflare dashboard, under **R2 > API Tokens > Manage**, create an
    Account API token with **Object Read & Write**, applied to that bucket only.
 
-3. Add these Actions secrets to the project's repo:
+3. Create a deploy key that lets the project push its formula here, and only
+   here. This stores the private half as a secret and keeps no copy:
+
+   ```sh
+   dir=$(mktemp -d)
+   ssh-keygen -q -t ed25519 -N "" -C "<project> releases" -f "$dir/key"
+   gh repo deploy-key add "$dir/key.pub" --repo sanketsaurav/homebrew-tap --title "<project> releases" --allow-write
+   gh secret set HOMEBREW_TAP_KEY --repo sanketsaurav/<project> < "$dir/key"
+   rm -r "$dir"
+   ```
+
+4. Add these Actions secrets to the project's repo:
 
    | Secret | Value |
    | --- | --- |
    | `R2_ACCOUNT_ID` | The Cloudflare account ID |
    | `R2_ACCESS_KEY_ID` | From step 2 |
    | `R2_SECRET_ACCESS_KEY` | From step 2 |
-   | `HOMEBREW_TAP_TOKEN` | Fine-grained GitHub token with contents read and write on this repo |
 
-4. In its release workflow, upload GoReleaser's archives and `checksums.txt*`
+5. In its release workflow, upload GoReleaser's archives and `checksums.txt*`
    as an artifact named `dist`, then call the publish workflow:
 
    ```yaml
@@ -62,5 +72,5 @@ arm64), the bucket (`<project>-releases`) and the URL. The tool needs a
        R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
        R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
        R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-       HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+       HOMEBREW_TAP_KEY: ${{ secrets.HOMEBREW_TAP_KEY }}
    ```
